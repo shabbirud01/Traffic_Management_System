@@ -25,7 +25,7 @@ VEHICLE_LABEL_MAP = {
 
 
 class VehicleDetector:
-    def __init__(self, model_path="yolov8n.pt", confidence=0.5):
+    def __init__(self, model_path="yolov8s.pt", confidence=0.5):
         """Initialize YOLOv8 detector."""
         self.model = YOLO(model_path)
         self.confidence = confidence
