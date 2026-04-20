@@ -26,85 +26,61 @@ function EvidenceModal({
   onClose: () => void;
 }) {
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
-      onClick={onClose}
-    >
-      <div
-        className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <div className="modal-backdrop" onClick={onClose}>
+      <div className="modal-content" onClick={(e) => e.stopPropagation()}>
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-steel-700/15">
           <div>
-            <h3 className="text-lg font-semibold text-gray-900">
+            <h3 className="text-lg font-semibold text-white">
               Violation Evidence
             </h3>
-            <p className="text-sm text-gray-500 mt-0.5">
+            <p className="text-sm text-steel-500 mt-0.5">
               {new Date(violation.timestamp).toLocaleString()}
             </p>
           </div>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-gray-100 rounded-lg transition"
+            className="p-2 hover:bg-steel-700/15 rounded-lg transition text-steel-500 hover:text-white"
           >
-            <svg
-              className="w-5 h-5 text-gray-500"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
 
         {/* Violation details */}
-        <div className="px-6 py-4 bg-gray-50 border-b">
+        <div className="px-6 py-4 bg-navy-800/50 border-b border-steel-700/15">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div>
-              <p className="text-xs text-gray-500 mb-1">Violation Type</p>
-              <span
-                className={`px-2 py-1 rounded text-xs font-medium ${violationTypeColor(
-                  violation.violation_type
-                )}`}
-              >
+              <p className="text-xs text-steel-600 mb-1">Violation Type</p>
+              <span className={`badge ${violationTypeColor(violation.violation_type)}`}>
                 {violationTypeLabel(violation.violation_type)}
               </span>
             </div>
             <div>
-              <p className="text-xs text-gray-500 mb-1">Vehicle Type</p>
-              <span
-                className={`px-2 py-1 rounded text-xs font-medium capitalize ${vehicleTypeColor(
-                  violation.vehicle_type
-                )}`}
-              >
+              <p className="text-xs text-steel-600 mb-1">Vehicle Type</p>
+              <span className={`badge capitalize ${vehicleTypeColor(violation.vehicle_type)}`}>
                 {violation.vehicle_type}
               </span>
             </div>
             <div>
-              <p className="text-xs text-gray-500 mb-1">Number Plate</p>
+              <p className="text-xs text-steel-600 mb-1">Number Plate</p>
               {violation.number_plate ? (
-                <span className="font-mono bg-white border px-2 py-1 rounded text-sm font-bold text-gray-900">
+                <span className="font-mono bg-steel-700/15 border border-steel-700/10 px-2 py-1 rounded text-sm font-bold text-white">
                   {violation.number_plate}
                 </span>
               ) : (
-                <span className="text-gray-400 text-sm">Not detected</span>
+                <span className="text-steel-500 text-sm">Not detected</span>
               )}
             </div>
             <div>
-              <p className="text-xs text-gray-500 mb-1">Speed</p>
+              <p className="text-xs text-steel-600 mb-1">Speed</p>
               {violation.speed_kmh ? (
-                <span className="text-red-600 font-bold text-sm">
+                <span className="text-red-400 font-bold text-sm">
                   {violation.speed_kmh} km/h
                 </span>
               ) : (
-                <span className="text-gray-400 text-sm">N/A</span>
+                <span className="text-steel-500 text-sm">N/A</span>
               )}
             </div>
           </div>
@@ -114,10 +90,10 @@ function EvidenceModal({
         <div className="p-6 space-y-6">
           {violation.vehicle_image_url && (
             <div>
-              <h4 className="text-sm font-semibold text-gray-700 mb-2">
+              <h4 className="text-sm font-semibold text-steel-300 mb-2">
                 Vehicle Image
               </h4>
-              <div className="bg-gray-900 rounded-lg overflow-hidden">
+              <div className="bg-navy-950 rounded-xl overflow-hidden border border-steel-700/10">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={violation.vehicle_image_url}
@@ -125,12 +101,10 @@ function EvidenceModal({
                   className="w-full max-h-64 object-contain"
                   onError={(e) => {
                     (e.target as HTMLImageElement).style.display = "none";
-                    (
-                      e.target as HTMLImageElement
-                    ).nextElementSibling?.classList.remove("hidden");
+                    (e.target as HTMLImageElement).nextElementSibling?.classList.remove("hidden");
                   }}
                 />
-                <p className="hidden text-gray-500 text-sm text-center py-8">
+                <p className="hidden text-steel-500 text-sm text-center py-8">
                   Image unavailable
                 </p>
               </div>
@@ -139,10 +113,10 @@ function EvidenceModal({
 
           {violation.image_url && (
             <div>
-              <h4 className="text-sm font-semibold text-gray-700 mb-2">
+              <h4 className="text-sm font-semibold text-steel-300 mb-2">
                 Full Scene Snapshot
               </h4>
-              <div className="bg-gray-900 rounded-lg overflow-hidden">
+              <div className="bg-navy-950 rounded-xl overflow-hidden border border-steel-700/10">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={violation.image_url}
@@ -150,12 +124,10 @@ function EvidenceModal({
                   className="w-full max-h-96 object-contain"
                   onError={(e) => {
                     (e.target as HTMLImageElement).style.display = "none";
-                    (
-                      e.target as HTMLImageElement
-                    ).nextElementSibling?.classList.remove("hidden");
+                    (e.target as HTMLImageElement).nextElementSibling?.classList.remove("hidden");
                   }}
                 />
-                <p className="hidden text-gray-500 text-sm text-center py-8">
+                <p className="hidden text-steel-500 text-sm text-center py-8">
                   Image unavailable
                 </p>
               </div>
@@ -163,21 +135,13 @@ function EvidenceModal({
           )}
 
           {!violation.vehicle_image_url && !violation.image_url && (
-            <div className="text-center py-8 text-gray-400">
-              <svg
-                className="w-12 h-12 mx-auto mb-3 text-gray-300"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={1.5}
-                  d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                />
-              </svg>
-              <p>No evidence images available for this violation</p>
+            <div className="text-center py-8">
+              <div className="w-14 h-14 rounded-2xl bg-steel-700/15 flex items-center justify-center mx-auto mb-3">
+                <svg className="w-7 h-7 text-steel-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <p className="text-steel-400">No evidence images available for this violation</p>
             </div>
           )}
         </div>
@@ -188,12 +152,12 @@ function EvidenceModal({
 
 const vehicleTypeColor = (type: string) => {
   const colors: Record<string, string> = {
-    car: "text-blue-700 bg-blue-100",
-    bike: "text-orange-700 bg-orange-100",
-    bus: "text-red-700 bg-red-100",
-    truck: "text-purple-700 bg-purple-100",
+    car: "badge-info",
+    bike: "bg-orange-500/10 text-orange-400 border border-orange-500/20",
+    bus: "bg-red-500/10 text-red-400 border border-red-500/20",
+    truck: "bg-purple-500/10 text-purple-400 border border-purple-500/20",
   };
-  return colors[type] || "text-gray-700 bg-gray-100";
+  return colors[type] || "bg-steel-700/20 text-steel-400 border border-steel-700/20";
 };
 
 const violationTypeLabel = (type: string) => {
@@ -209,22 +173,20 @@ const violationTypeLabel = (type: string) => {
 
 const violationTypeColor = (type: string) => {
   const colors: Record<string, string> = {
-    red_light: "text-red-800 bg-red-200",
-    wrong_lane: "text-orange-700 bg-orange-100",
-    illegal_turn: "text-red-700 bg-red-100",
-    overspeeding: "text-purple-700 bg-purple-100",
-    unknown: "text-gray-700 bg-gray-100",
+    red_light: "badge-high",
+    wrong_lane: "bg-orange-500/10 text-orange-400 border border-orange-500/20",
+    illegal_turn: "bg-red-500/10 text-red-400 border border-red-500/20",
+    overspeeding: "bg-purple-500/10 text-purple-400 border border-purple-500/20",
+    unknown: "bg-steel-700/20 text-steel-400 border border-steel-700/20",
   };
-  return colors[type] || "text-gray-700 bg-gray-100";
+  return colors[type] || "bg-steel-700/20 text-steel-400 border border-steel-700/20";
 };
 
 export default function ViolationsPage() {
   const [violations, setViolations] = useState<Violation[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<string>("all");
-  const [selectedViolation, setSelectedViolation] = useState<Violation | null>(
-    null
-  );
+  const [selectedViolation, setSelectedViolation] = useState<Violation | null>(null);
 
   useEffect(() => {
     async function fetchData() {
@@ -260,12 +222,12 @@ export default function ViolationsPage() {
   return (
     <ProtectedLayout>
       <div className="space-y-6">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">
+            <h1 className="text-2xl font-bold text-white">
               Violation Records
             </h1>
-            <p className="text-gray-500 mt-1">
+            <p className="text-steel-500 mt-1">
               Traffic violations detected with vehicle & number plate evidence
             </p>
           </div>
@@ -277,7 +239,7 @@ export default function ViolationsPage() {
               setLoading(true);
               setFilter(e.target.value);
             }}
-            className="border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+            className="select-glass"
           >
             <option value="all">All Violations</option>
             <option value="red_light">Red Light</option>
@@ -287,90 +249,81 @@ export default function ViolationsPage() {
           </select>
         </div>
 
-        <div className="bg-white rounded-xl shadow-sm p-6">
+        <div className="glass-card-static p-6">
           {loading ? (
             <div className="flex justify-center py-20">
-              <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-600"></div>
+              <div className="spinner" />
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+              <table className="table-glass">
                 <thead>
-                  <tr className="border-b text-left text-gray-500">
-                    <th className="pb-3 pr-4">#</th>
-                    <th className="pb-3 pr-4">Junction</th>
-                    <th className="pb-3 pr-4">Violation</th>
-                    <th className="pb-3 pr-4">Vehicle</th>
-                    <th className="pb-3 pr-4">Number Plate</th>
-                    <th className="pb-3 pr-4">Speed</th>
-                    <th className="pb-3 pr-4">Timestamp</th>
-                    <th className="pb-3">Evidence</th>
+                  <tr>
+                    <th>#</th>
+                    <th>Junction</th>
+                    <th>Violation</th>
+                    <th>Vehicle</th>
+                    <th>Number Plate</th>
+                    <th>Speed</th>
+                    <th>Timestamp</th>
+                    <th>Evidence</th>
                   </tr>
                 </thead>
                 <tbody>
                   {violations.map((v, i) => (
                     <tr
                       key={v.id}
-                      className="border-b last:border-0 hover:bg-gray-50 cursor-pointer"
+                      className="cursor-pointer"
                       onClick={() => setSelectedViolation(v)}
                     >
-                      <td className="py-3 pr-4 text-gray-500">{i + 1}</td>
-                      <td className="py-3 pr-4 font-medium text-gray-900">
+                      <td className="text-steel-500">{i + 1}</td>
+                      <td className="font-medium text-white">
                         {v.junctions?.name || "—"}
                       </td>
-                      <td className="py-3 pr-4">
-                        <span
-                          className={`px-2 py-1 rounded text-xs font-medium ${violationTypeColor(
-                            v.violation_type
-                          )}`}
-                        >
+                      <td>
+                        <span className={`badge ${violationTypeColor(v.violation_type)}`}>
                           {violationTypeLabel(v.violation_type)}
                         </span>
                       </td>
-                      <td className="py-3 pr-4">
-                        <span
-                          className={`px-2 py-1 rounded text-xs font-medium capitalize ${vehicleTypeColor(
-                            v.vehicle_type
-                          )}`}
-                        >
+                      <td>
+                        <span className={`badge capitalize ${vehicleTypeColor(v.vehicle_type)}`}>
                           {v.vehicle_type}
                         </span>
                       </td>
-                      <td className="py-3 pr-4">
+                      <td>
                         {v.number_plate ? (
-                          <span className="font-mono bg-gray-100 px-2 py-1 rounded text-xs font-semibold text-gray-800">
+                          <span className="font-mono bg-steel-700/15 border border-steel-700/10 px-2 py-1 rounded text-xs font-semibold text-steel-300">
                             {v.number_plate}
                           </span>
                         ) : (
-                          <span className="text-gray-400 text-xs">
+                          <span className="text-steel-600 text-xs">
                             Not detected
                           </span>
                         )}
                       </td>
-                      <td className="py-3 pr-4">
+                      <td>
                         {v.speed_kmh ? (
-                          <span className="text-red-600 font-medium text-xs">
+                          <span className="text-red-400 font-medium text-xs">
                             {v.speed_kmh} km/h
                           </span>
                         ) : (
-                          <span className="text-gray-400 text-xs">—</span>
+                          <span className="text-steel-600 text-xs">—</span>
                         )}
                       </td>
-                      <td className="py-3 pr-4 text-gray-600">
+                      <td className="text-steel-500 text-xs">
                         {new Date(v.timestamp).toLocaleString()}
                       </td>
-                      <td className="py-3">
+                      <td>
                         <div className="flex items-center gap-2">
                           {v.vehicle_image_url ? (
-                            <div className="w-12 h-9 rounded overflow-hidden bg-gray-100 flex-shrink-0">
+                            <div className="w-12 h-9 rounded-lg overflow-hidden bg-navy-800 flex-shrink-0 border border-steel-700/10">
                               {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img
                                 src={v.vehicle_image_url}
                                 alt="Vehicle"
                                 className="w-full h-full object-cover"
                                 onError={(e) => {
-                                  (e.target as HTMLImageElement).style.display =
-                                    "none";
+                                  (e.target as HTMLImageElement).style.display = "none";
                                 }}
                               />
                             </div>
@@ -380,7 +333,7 @@ export default function ViolationsPage() {
                               e.stopPropagation();
                               setSelectedViolation(v);
                             }}
-                            className="text-blue-600 hover:text-blue-800 text-xs font-medium hover:underline"
+                            className="text-steel-300 hover:text-white text-xs font-medium hover:underline transition-colors"
                           >
                             View
                           </button>
@@ -390,10 +343,7 @@ export default function ViolationsPage() {
                   ))}
                   {violations.length === 0 && (
                     <tr>
-                      <td
-                        colSpan={8}
-                        className="py-8 text-center text-gray-400"
-                      >
+                      <td colSpan={8} className="py-8 text-center text-steel-500">
                         No violations recorded yet.
                       </td>
                     </tr>

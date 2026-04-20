@@ -40,10 +40,10 @@ interface Challan {
   issued_at: string;
 }
 
-const densityColor = (d: string) => {
-  if (d === "Low") return "text-green-400 bg-green-900/40 border-green-500";
-  if (d === "Medium") return "text-yellow-400 bg-yellow-900/40 border-yellow-500";
-  return "text-red-400 bg-red-900/40 border-red-500";
+const densityBadge = (d: string) => {
+  if (d === "Low") return "badge-low";
+  if (d === "Medium") return "badge-medium";
+  return "badge-high";
 };
 
 const violationLabel: Record<string, string> = {
@@ -54,12 +54,12 @@ const violationLabel: Record<string, string> = {
   unknown: "Unknown",
 };
 
-const violationColor: Record<string, string> = {
-  red_light: "bg-red-600",
+const violationDot: Record<string, string> = {
+  red_light: "bg-red-500",
   wrong_lane: "bg-orange-500",
-  illegal_turn: "bg-yellow-500",
+  illegal_turn: "bg-amber-500",
   overspeeding: "bg-purple-500",
-  unknown: "bg-gray-500",
+  unknown: "bg-steel-500",
 };
 
 export default function DashboardPage() {
@@ -126,15 +126,15 @@ export default function DashboardPage() {
       <div className="space-y-6">
         {/* Header */}
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
-          <p className="text-gray-500 mt-1">
+          <h1 className="text-2xl font-bold text-white">Dashboard</h1>
+          <p className="text-steel-500 mt-1">
             Dual-feed traffic monitoring — density analysis & violation detection
           </p>
         </div>
 
         {loading ? (
           <div className="flex justify-center py-20">
-            <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-600"></div>
+            <div className="spinner" />
           </div>
         ) : (
           <>
@@ -146,30 +146,30 @@ export default function DashboardPage() {
 
             {/* ── LIVE TRAFFIC STATUS BAR ────────────── */}
             {liveTraffic && (
-              <div className="bg-gray-900 rounded-xl p-4 text-white">
-                <div className="flex flex-wrap items-center gap-6 text-sm">
+              <div className="glass-card-static p-4">
+                <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-sm">
                   <div className="flex items-center gap-2">
-                    <span className="text-gray-400">Junction:</span>
-                    <span className="font-semibold">{liveTraffic.junctions?.name || "—"}</span>
+                    <span className="text-steel-500">Junction:</span>
+                    <span className="font-semibold text-white">{liveTraffic.junctions?.name || "—"}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-gray-400">Density:</span>
-                    <span className={`px-2 py-0.5 rounded text-xs font-bold border ${densityColor(liveTraffic.density)}`}>
+                    <span className="text-steel-500">Density:</span>
+                    <span className={`badge ${densityBadge(liveTraffic.density)}`}>
                       {liveTraffic.density}
                     </span>
                   </div>
-                  <div className="flex items-center gap-4 text-gray-300">
+                  <div className="flex items-center gap-3 text-steel-400">
                     <span>Cars: <b className="text-white">{liveTraffic.cars}</b></span>
                     <span>Bikes: <b className="text-white">{liveTraffic.bikes}</b></span>
                     <span>Buses: <b className="text-white">{liveTraffic.buses}</b></span>
                     <span>Trucks: <b className="text-white">{liveTraffic.trucks}</b></span>
-                    <span>Total: <b className="text-cyan-400">{liveTraffic.total}</b></span>
+                    <span>Total: <b className="text-steel-300">{liveTraffic.total}</b></span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-gray-400">Green:</span>
-                    <span className="font-bold text-green-400">{liveTraffic.green_time}s</span>
+                    <span className="text-steel-500">Green:</span>
+                    <span className="font-bold text-emerald-400">{liveTraffic.green_time}s</span>
                   </div>
-                  <div className="ml-auto text-xs text-gray-500">
+                  <div className="ml-auto text-xs text-steel-600">
                     {new Date(liveTraffic.timestamp).toLocaleTimeString()}
                   </div>
                 </div>
@@ -180,51 +180,48 @@ export default function DashboardPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
               {/* VIOLATIONS PANEL */}
-              <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-                <div className="px-5 py-4 border-b bg-red-50 flex items-center justify-between">
+              <div className="glass-card-static overflow-hidden">
+                <div className="px-5 py-4 border-b border-steel-700/15 flex items-center justify-between">
                   <div>
-                    <h2 className="font-bold text-gray-900">Red Light Violations</h2>
-                    <p className="text-xs text-gray-500 mt-0.5">{violations.length} detected</p>
+                    <h2 className="font-bold text-white">Red Light Violations</h2>
+                    <p className="text-xs text-steel-500 mt-0.5">{violations.length} detected</p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
-                    </span>
-                    <span className="text-xs text-gray-500">Live</span>
+                    <span className="pulse-dot bg-red-500" />
+                    <span className="text-xs text-steel-500">Live</span>
                   </div>
                 </div>
                 <div className="max-h-80 overflow-y-auto">
                   {violations.length === 0 ? (
-                    <p className="text-center text-gray-400 py-10 text-sm">
+                    <p className="text-center text-steel-500 py-10 text-sm">
                       Waiting for violations...
                     </p>
                   ) : (
-                    <div className="divide-y">
+                    <div className="divide-y divide-steel-700/10">
                       {violations.map((v, i) => (
-                        <div key={v.id || i} className="px-5 py-3 hover:bg-gray-50">
+                        <div key={v.id || i} className="px-5 py-3 hover:bg-white/[0.02] transition">
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
-                              <span className={`w-2 h-2 rounded-full ${violationColor[v.violation_type] || "bg-gray-400"}`}></span>
-                              <span className="text-sm font-semibold text-gray-900">
+                              <span className={`w-2 h-2 rounded-full ${violationDot[v.violation_type] || "bg-steel-500"}`} />
+                              <span className="text-sm font-semibold text-white">
                                 {violationLabel[v.violation_type] || v.violation_type}
                               </span>
-                              <span className="text-xs text-gray-500 capitalize">{v.vehicle_type}</span>
+                              <span className="text-xs text-steel-500 capitalize">{v.vehicle_type}</span>
                             </div>
-                            <span className="text-xs text-gray-400">
+                            <span className="text-xs text-steel-600">
                               {new Date(v.timestamp).toLocaleTimeString()}
                             </span>
                           </div>
                           <div className="flex items-center gap-3 mt-1">
                             {v.number_plate ? (
-                              <span className="font-mono bg-yellow-100 text-yellow-900 px-2 py-0.5 rounded text-xs font-bold">
+                              <span className="font-mono bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2 py-0.5 rounded text-xs font-bold">
                                 {v.number_plate}
                               </span>
                             ) : (
-                              <span className="text-xs text-gray-400">Plate not detected</span>
+                              <span className="text-xs text-steel-600">Plate not detected</span>
                             )}
                             {v.speed_kmh && (
-                              <span className="text-xs text-red-600 font-medium">{v.speed_kmh} km/h</span>
+                              <span className="text-xs text-red-400 font-medium">{v.speed_kmh} km/h</span>
                             )}
                           </div>
                         </div>
@@ -235,52 +232,56 @@ export default function DashboardPage() {
               </div>
 
               {/* CHALLANS PANEL */}
-              <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-                <div className="px-5 py-4 border-b bg-yellow-50 flex items-center justify-between">
+              <div className="glass-card-static overflow-hidden">
+                <div className="px-5 py-4 border-b border-steel-700/15 flex items-center justify-between">
                   <div>
-                    <h2 className="font-bold text-gray-900">Challans Issued</h2>
-                    <p className="text-xs text-gray-500 mt-0.5">
-                      {challans.length} total — Rs {totalFines.toLocaleString()} in fines
+                    <h2 className="font-bold text-white">Challans Issued</h2>
+                    <p className="text-xs text-steel-500 mt-0.5">
+                      {challans.length} total — ₹{totalFines.toLocaleString()} in fines
                     </p>
                   </div>
-                  <span className="text-xs font-semibold px-2 py-1 bg-yellow-200 text-yellow-800 rounded">
+                  <span className="badge badge-pending text-xs font-semibold">
                     {pendingChallans} Pending
                   </span>
                 </div>
                 <div className="max-h-80 overflow-y-auto">
                   {challans.length === 0 ? (
-                    <p className="text-center text-gray-400 py-10 text-sm">
+                    <p className="text-center text-steel-500 py-10 text-sm">
                       Challans will appear when violations are detected
                     </p>
                   ) : (
-                    <div className="divide-y">
+                    <div className="divide-y divide-steel-700/10">
                       {challans.map((c, i) => (
-                        <div key={c.id || i} className="px-5 py-3 hover:bg-gray-50">
+                        <div key={c.id || i} className="px-5 py-3 hover:bg-white/[0.02] transition">
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
-                              <span className="text-sm font-semibold text-gray-900">
-                                Rs {parseFloat(String(c.fine_amount)).toLocaleString()}
+                              <span className="text-sm font-semibold text-white">
+                                ₹{parseFloat(String(c.fine_amount)).toLocaleString()}
                               </span>
-                              <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold text-white ${violationColor[c.violation_type] || "bg-gray-400"}`}>
+                              <span className={`badge text-[10px] ${
+                                c.violation_type === "red_light" ? "badge-high" :
+                                c.violation_type === "overspeeding" ? "bg-purple-500/10 text-purple-400 border border-purple-500/20" :
+                                "bg-orange-500/10 text-orange-400 border border-orange-500/20"
+                              }`}>
                                 {violationLabel[c.violation_type] || c.violation_type}
                               </span>
-                              <span className="text-xs text-gray-500 capitalize">{c.vehicle_type}</span>
+                              <span className="text-xs text-steel-500 capitalize">{c.vehicle_type}</span>
                             </div>
-                            <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded capitalize ${
-                              c.status === "paid" ? "bg-green-100 text-green-700" :
-                              c.status === "pending" ? "bg-yellow-100 text-yellow-700" :
-                              "bg-gray-100 text-gray-600"
+                            <span className={`badge text-[10px] capitalize ${
+                              c.status === "paid" ? "badge-paid" :
+                              c.status === "pending" ? "badge-pending" :
+                              "bg-steel-700/20 text-steel-400 border border-steel-700/20"
                             }`}>{c.status}</span>
                           </div>
                           <div className="flex items-center gap-3 mt-1">
                             {c.number_plate ? (
-                              <span className="font-mono bg-gray-100 text-gray-800 px-2 py-0.5 rounded text-xs font-bold">
+                              <span className="font-mono bg-steel-700/15 border border-steel-700/10 text-steel-300 px-2 py-0.5 rounded text-xs font-bold">
                                 {c.number_plate}
                               </span>
                             ) : (
-                              <span className="text-xs text-gray-400">Unknown plate</span>
+                              <span className="text-xs text-steel-600">Unknown plate</span>
                             )}
-                            <span className="text-xs text-gray-400">
+                            <span className="text-xs text-steel-600">
                               {new Date(c.issued_at).toLocaleTimeString()}
                             </span>
                           </div>
@@ -293,53 +294,51 @@ export default function DashboardPage() {
             </div>
 
             {/* ── DENSITY READINGS TABLE ──────────────── */}
-            <div className="bg-white rounded-xl shadow-sm p-6">
-              <h2 className="text-lg font-bold text-gray-900 mb-4">
+            <div className="glass-card-static p-6">
+              <h2 className="text-lg font-bold text-white mb-4">
                 Density Readings
-                <span className="text-sm font-normal text-gray-400 ml-2">({logs.length} entries)</span>
+                <span className="text-sm font-normal text-steel-500 ml-2">({logs.length} entries)</span>
               </h2>
               <div className="overflow-x-auto">
-                <table className="w-full text-sm">
+                <table className="table-glass">
                   <thead>
-                    <tr className="border-b text-left text-gray-500">
-                      <th className="pb-3 pr-4">Junction</th>
-                      <th className="pb-3 pr-4">Cars</th>
-                      <th className="pb-3 pr-4">Bikes</th>
-                      <th className="pb-3 pr-4">Buses</th>
-                      <th className="pb-3 pr-4">Trucks</th>
-                      <th className="pb-3 pr-4">Total</th>
-                      <th className="pb-3 pr-4">Density</th>
-                      <th className="pb-3 pr-4">Green Time</th>
-                      <th className="pb-3">Time</th>
+                    <tr>
+                      <th>Junction</th>
+                      <th>Cars</th>
+                      <th>Bikes</th>
+                      <th>Buses</th>
+                      <th>Trucks</th>
+                      <th>Total</th>
+                      <th>Density</th>
+                      <th>Green Time</th>
+                      <th>Time</th>
                     </tr>
                   </thead>
                   <tbody>
                     {logs.map((log, i) => (
-                      <tr key={log.id || i} className="border-b last:border-0 hover:bg-gray-50">
-                        <td className="py-3 pr-4 font-medium text-gray-900">
+                      <tr key={log.id || i}>
+                        <td className="font-medium text-white">
                           {log.junctions?.name || "Junction B"}
                         </td>
-                        <td className="py-3 pr-4 text-gray-700">{log.cars}</td>
-                        <td className="py-3 pr-4 text-gray-700">{log.bikes}</td>
-                        <td className="py-3 pr-4 text-gray-700">{log.buses}</td>
-                        <td className="py-3 pr-4 text-gray-700">{log.trucks}</td>
-                        <td className="py-3 pr-4 font-bold text-gray-900">{log.total}</td>
-                        <td className="py-3 pr-4">
-                          <span className={`px-2 py-1 rounded text-xs font-bold ${
-                            log.density === "Low" ? "text-green-700 bg-green-100" :
-                            log.density === "Medium" ? "text-yellow-700 bg-yellow-100" :
-                            "text-red-700 bg-red-100"
-                          }`}>{log.density}</span>
+                        <td>{log.cars}</td>
+                        <td>{log.bikes}</td>
+                        <td>{log.buses}</td>
+                        <td>{log.trucks}</td>
+                        <td className="font-bold text-white">{log.total}</td>
+                        <td>
+                          <span className={`badge ${densityBadge(log.density)}`}>
+                            {log.density}
+                          </span>
                         </td>
-                        <td className="py-3 pr-4 text-gray-700">{log.green_time}s</td>
-                        <td className="py-3 text-gray-500 text-xs">
+                        <td>{log.green_time}s</td>
+                        <td className="text-steel-500 text-xs">
                           {new Date(log.timestamp).toLocaleString()}
                         </td>
                       </tr>
                     ))}
                     {logs.length === 0 && (
                       <tr>
-                        <td colSpan={9} className="py-8 text-center text-gray-400">
+                        <td colSpan={9} className="py-8 text-center text-steel-500">
                           Start the ML service to begin monitoring
                         </td>
                       </tr>
