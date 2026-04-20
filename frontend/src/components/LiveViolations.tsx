@@ -57,93 +57,88 @@ export default function LiveViolations() {
 
   const violationTypeColor = (type: string) => {
     const colors: Record<string, string> = {
-      red_light: "text-red-800 bg-red-200",
-      wrong_lane: "text-orange-700 bg-orange-100",
-      illegal_turn: "text-red-700 bg-red-100",
-      overspeeding: "text-purple-700 bg-purple-100",
-      unknown: "text-gray-700 bg-gray-100",
+      red_light: "badge-high",
+      wrong_lane: "bg-orange-500/10 text-orange-400 border border-orange-500/20",
+      illegal_turn: "bg-red-500/10 text-red-400 border border-red-500/20",
+      overspeeding: "bg-purple-500/10 text-purple-400 border border-purple-500/20",
+      unknown: "bg-steel-700/20 text-steel-400 border border-steel-700/20",
     };
-    return colors[type] || "text-gray-700 bg-gray-100";
+    return colors[type] || "bg-steel-700/20 text-steel-400 border border-steel-700/20";
   };
 
   const vehicleTypeColor = (type: string) => {
     const colors: Record<string, string> = {
-      car: "text-blue-700 bg-blue-100",
-      bike: "text-orange-700 bg-orange-100",
-      bus: "text-red-700 bg-red-100",
-      truck: "text-purple-700 bg-purple-100",
+      car: "badge-info",
+      bike: "bg-orange-500/10 text-orange-400 border border-orange-500/20",
+      bus: "bg-red-500/10 text-red-400 border border-red-500/20",
+      truck: "bg-purple-500/10 text-purple-400 border border-purple-500/20",
     };
-    return colors[type] || "text-gray-700 bg-gray-100";
+    return colors[type] || "bg-steel-700/20 text-steel-400 border border-steel-700/20";
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-      <div className="px-5 py-4 border-b flex items-center justify-between">
-        <h3 className="font-semibold text-gray-900">Live Violations</h3>
+    <div className="glass-card-static overflow-hidden">
+      <div className="px-5 py-4 border-b border-steel-700/15 flex items-center justify-between">
+        <h3 className="font-semibold text-white">Live Violations</h3>
         <div className="flex items-center gap-2">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
-          </span>
-          <span className="text-xs text-gray-500">Real-time</span>
+          <span className="pulse-dot bg-red-500" />
+          <span className="text-xs text-steel-500">Real-time</span>
         </div>
       </div>
 
       <div className="max-h-96 overflow-y-auto">
         {violations.length === 0 ? (
           <div className="py-12 text-center">
-            <svg
-              className="w-10 h-10 text-gray-300 mx-auto mb-2"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.5}
-                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-              />
-            </svg>
-            <p className="text-gray-400 text-sm">No violations detected yet</p>
-            <p className="text-gray-300 text-xs mt-1">Violations will appear here in real-time</p>
+            <div className="w-12 h-12 rounded-2xl bg-steel-700/15 flex items-center justify-center mx-auto mb-3">
+              <svg
+                className="w-6 h-6 text-steel-600"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={1.5}
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+            </div>
+            <p className="text-steel-400 text-sm">No violations detected yet</p>
+            <p className="text-steel-600 text-xs mt-1">Violations will appear here in real-time</p>
           </div>
         ) : (
-          <div className="divide-y">
+          <div className="divide-y divide-steel-700/10">
             {violations.map((v, i) => (
               <div
                 key={v.id || i}
-                className="px-5 py-3 hover:bg-gray-50 transition animate-in"
+                className="px-5 py-3 hover:bg-white/[0.02] transition animate-fadeInUp"
               >
                 <div className="flex items-center justify-between mb-1">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`px-2 py-0.5 rounded text-xs font-medium ${violationTypeColor(
-                        v.violation_type
-                      )}`}
+                      className={`badge text-[11px] ${violationTypeColor(v.violation_type)}`}
                     >
                       {violationTypeLabel(v.violation_type)}
                     </span>
                     <span
-                      className={`px-2 py-0.5 rounded text-xs font-medium capitalize ${vehicleTypeColor(
-                        v.vehicle_type
-                      )}`}
+                      className={`badge text-[11px] capitalize ${vehicleTypeColor(v.vehicle_type)}`}
                     >
                       {v.vehicle_type}
                     </span>
                   </div>
-                  <span className="text-xs text-gray-400">
+                  <span className="text-xs text-steel-600">
                     {new Date(v.timestamp).toLocaleTimeString()}
                   </span>
                 </div>
-                <div className="flex items-center gap-3 text-xs text-gray-500">
+                <div className="flex items-center gap-3 text-xs text-steel-500">
                   {v.number_plate && (
-                    <span className="font-mono bg-gray-100 px-2 py-0.5 rounded font-medium text-gray-700">
+                    <span className="font-mono bg-steel-700/15 border border-steel-700/10 px-2 py-0.5 rounded text-steel-300 font-medium">
                       {v.number_plate}
                     </span>
                   )}
                   {v.speed_kmh && (
-                    <span className="text-red-600 font-medium">
+                    <span className="text-red-400 font-medium">
                       {v.speed_kmh} km/h
                     </span>
                   )}

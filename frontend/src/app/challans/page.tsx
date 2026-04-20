@@ -44,11 +44,11 @@ const fineAmounts: Record<string, number> = {
   unknown: 500,
 };
 
-const statusColors: Record<string, string> = {
-  pending: "text-yellow-700 bg-yellow-100",
-  paid: "text-green-700 bg-green-100",
-  disputed: "text-orange-700 bg-orange-100",
-  cancelled: "text-gray-700 bg-gray-100",
+const statusBadge: Record<string, string> = {
+  pending: "badge-pending",
+  paid: "badge-paid",
+  disputed: "badge-disputed",
+  cancelled: "bg-steel-700/20 text-steel-400 border border-steel-700/20",
 };
 
 export default function ChallansPage() {
@@ -112,12 +112,12 @@ export default function ChallansPage() {
   return (
     <ProtectedLayout>
       <div className="space-y-6">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">
+            <h1 className="text-2xl font-bold text-white">
               Challan Management
             </h1>
-            <p className="text-gray-500 mt-1">
+            <p className="text-steel-500 mt-1">
               Traffic violation fines — auto-generated from detected violations
             </p>
           </div>
@@ -127,7 +127,7 @@ export default function ChallansPage() {
               setLoading(true);
               setFilter(e.target.value);
             }}
-            className="border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+            className="select-glass"
           >
             <option value="all">All Challans</option>
             <option value="pending">Pending</option>
@@ -138,7 +138,7 @@ export default function ChallansPage() {
 
         {/* Stats */}
         {stats && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <StatCard
               title="Total Challans"
               value={stats.total}
@@ -151,93 +151,84 @@ export default function ChallansPage() {
             />
             <StatCard
               title="Total Fines"
-              value={`Rs ${stats.totalFines.toLocaleString()}`}
+              value={`₹${stats.totalFines.toLocaleString()}`}
               color="red"
             />
             <StatCard
               title="Collected"
-              value={`Rs ${stats.collectedFines.toLocaleString()}`}
+              value={`₹${stats.collectedFines.toLocaleString()}`}
               color="green"
             />
           </div>
         )}
 
         {/* Challans table */}
-        <div className="bg-white rounded-xl shadow-sm p-6">
+        <div className="glass-card-static p-6">
           {loading ? (
             <div className="flex justify-center py-20">
-              <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-600"></div>
+              <div className="spinner" />
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+              <table className="table-glass">
                 <thead>
-                  <tr className="border-b text-left text-gray-500">
-                    <th className="pb-3 pr-4">#</th>
-                    <th className="pb-3 pr-4">Junction</th>
-                    <th className="pb-3 pr-4">Violation</th>
-                    <th className="pb-3 pr-4">Vehicle</th>
-                    <th className="pb-3 pr-4">Number Plate</th>
-                    <th className="pb-3 pr-4">Fine</th>
-                    <th className="pb-3 pr-4">Status</th>
-                    <th className="pb-3 pr-4">Issued</th>
-                    <th className="pb-3">Actions</th>
+                  <tr>
+                    <th>#</th>
+                    <th>Junction</th>
+                    <th>Violation</th>
+                    <th>Vehicle</th>
+                    <th>Number Plate</th>
+                    <th>Fine</th>
+                    <th>Status</th>
+                    <th>Issued</th>
+                    <th>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
                   {challans.map((c, i) => (
-                    <tr
-                      key={c.id}
-                      className="border-b last:border-0 hover:bg-gray-50"
-                    >
-                      <td className="py-3 pr-4 text-gray-500">{i + 1}</td>
-                      <td className="py-3 pr-4 font-medium text-gray-900">
+                    <tr key={c.id}>
+                      <td className="text-steel-500">{i + 1}</td>
+                      <td className="font-medium text-white">
                         {c.junctions?.name || "—"}
                       </td>
-                      <td className="py-3 pr-4">
-                        <span className="px-2 py-1 rounded text-xs font-medium text-red-700 bg-red-100">
+                      <td>
+                        <span className="badge badge-high text-xs">
                           {violationLabel[c.violation_type] || c.violation_type}
                         </span>
                       </td>
-                      <td className="py-3 pr-4 capitalize text-gray-700">
-                        {c.vehicle_type}
-                      </td>
-                      <td className="py-3 pr-4">
+                      <td className="capitalize">{c.vehicle_type}</td>
+                      <td>
                         {c.number_plate ? (
-                          <span className="font-mono bg-gray-100 px-2 py-1 rounded text-xs font-bold text-gray-900">
+                          <span className="font-mono bg-steel-700/15 border border-steel-700/10 px-2 py-1 rounded text-xs font-bold text-steel-300">
                             {c.number_plate}
                           </span>
                         ) : (
-                          <span className="text-gray-400 text-xs">Unknown</span>
+                          <span className="text-steel-600 text-xs">Unknown</span>
                         )}
                       </td>
-                      <td className="py-3 pr-4 font-semibold text-gray-900">
-                        Rs {parseFloat(String(c.fine_amount)).toLocaleString()}
+                      <td className="font-semibold text-white">
+                        ₹{parseFloat(String(c.fine_amount)).toLocaleString()}
                       </td>
-                      <td className="py-3 pr-4">
-                        <span
-                          className={`px-2 py-1 rounded text-xs font-medium capitalize ${
-                            statusColors[c.status] || "text-gray-700 bg-gray-100"
-                          }`}
-                        >
+                      <td>
+                        <span className={`badge capitalize text-xs ${statusBadge[c.status] || statusBadge.cancelled}`}>
                           {c.status}
                         </span>
                       </td>
-                      <td className="py-3 pr-4 text-gray-600 text-xs">
+                      <td className="text-steel-500 text-xs">
                         {new Date(c.issued_at).toLocaleString()}
                       </td>
-                      <td className="py-3">
+                      <td>
                         {c.status === "pending" && (
-                          <div className="flex gap-1">
+                          <div className="flex gap-1.5">
                             <button
                               onClick={() => handleStatusUpdate(c.id, "paid")}
-                              className="px-2 py-1 text-xs bg-green-100 text-green-700 rounded hover:bg-green-200 transition"
+                              className="px-2.5 py-1 text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-lg hover:bg-emerald-500/20 transition font-medium"
                             >
                               Paid
                             </button>
                             <button
                               onClick={() => handleStatusUpdate(c.id, "disputed")}
-                              className="px-2 py-1 text-xs bg-orange-100 text-orange-700 rounded hover:bg-orange-200 transition"
+                              className="px-2.5 py-1 text-xs bg-orange-500/10 text-orange-400 border border-orange-500/20 rounded-lg hover:bg-orange-500/20 transition font-medium"
                             >
                               Dispute
                             </button>
@@ -248,10 +239,7 @@ export default function ChallansPage() {
                   ))}
                   {challans.length === 0 && (
                     <tr>
-                      <td
-                        colSpan={9}
-                        className="py-8 text-center text-gray-400"
-                      >
+                      <td colSpan={9} className="py-8 text-center text-steel-500">
                         No challans issued yet.
                       </td>
                     </tr>

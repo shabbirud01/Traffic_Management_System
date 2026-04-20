@@ -31,33 +31,33 @@ export default function LivePage() {
     };
   }, []);
 
-  const densityColor = (d: string) => {
-    if (d === "Low") return "text-green-600 bg-green-100";
-    if (d === "Medium") return "text-yellow-600 bg-yellow-100";
-    return "text-red-600 bg-red-100";
+  const densityBadge = (d: string) => {
+    if (d === "Low") return "badge-low";
+    if (d === "Medium") return "badge-medium";
+    return "badge-high";
   };
 
   return (
     <ProtectedLayout>
       <div className="space-y-6">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">Live Monitoring</h1>
-            <p className="text-gray-500 mt-1">
+            <h1 className="text-2xl font-bold text-white">Live Monitoring</h1>
+            <p className="text-steel-500 mt-1">
               Dual camera feeds — density analysis & violation detection
             </p>
           </div>
 
           {/* View toggle */}
-          <div className="flex bg-gray-100 rounded-lg p-1">
+          <div className="flex bg-navy-800 rounded-xl p-1 border border-steel-700/15">
             {(["both", "density", "violation"] as const).map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`px-4 py-2 rounded-md text-sm font-medium transition ${
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                   activeTab === tab
-                    ? "bg-white text-gray-900 shadow-sm"
-                    : "text-gray-500 hover:text-gray-700"
+                    ? "bg-steel-700/25 text-white shadow-sm border border-steel-700/15"
+                    : "text-steel-500 hover:text-steel-300"
                 }`}
               >
                 {tab === "both" ? "Both Feeds" : tab === "density" ? "Density" : "Violations"}
@@ -86,37 +86,33 @@ export default function LivePage() {
 
         {/* Real-time stats bar */}
         {trafficData && (
-          <div className="bg-white rounded-xl shadow-sm p-4">
-            <div className="flex flex-wrap items-center gap-6 text-sm">
+          <div className="glass-card-static p-4">
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-sm">
               <div className="flex items-center gap-2">
-                <span className="text-gray-500">Density:</span>
-                <span
-                  className={`px-2 py-1 rounded text-xs font-medium ${densityColor(
-                    trafficData.density
-                  )}`}
-                >
+                <span className="text-steel-500">Density:</span>
+                <span className={`badge ${densityBadge(trafficData.density)}`}>
                   {trafficData.density}
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-gray-500">Vehicles:</span>
-                <span className="font-semibold text-gray-900">
+                <span className="text-steel-500">Vehicles:</span>
+                <span className="font-semibold text-white">
                   {trafficData.total}
                 </span>
               </div>
-              <div className="flex items-center gap-4 text-gray-600">
-                <span>Cars: {trafficData.cars}</span>
-                <span>Bikes: {trafficData.bikes}</span>
-                <span>Buses: {trafficData.buses}</span>
-                <span>Trucks: {trafficData.trucks}</span>
+              <div className="flex items-center gap-3 text-steel-400">
+                <span>Cars: <b className="text-white">{trafficData.cars}</b></span>
+                <span>Bikes: <b className="text-white">{trafficData.bikes}</b></span>
+                <span>Buses: <b className="text-white">{trafficData.buses}</b></span>
+                <span>Trucks: <b className="text-white">{trafficData.trucks}</b></span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-gray-500">Green Time:</span>
-                <span className="font-semibold text-gray-900">
+                <span className="text-steel-500">Green Time:</span>
+                <span className="font-semibold text-emerald-400">
                   {trafficData.green_time}s
                 </span>
               </div>
-              <div className="ml-auto text-xs text-gray-400">
+              <div className="ml-auto text-xs text-steel-600">
                 Last update: {new Date(trafficData.timestamp).toLocaleTimeString()}
               </div>
             </div>
